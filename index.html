@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DINAS POM AUDIO</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #e2edd9;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+      color: #202124;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 640px;
+      display: block;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1px solid #dadce0;
+      padding: 20px;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .card-header {
+      border-top: 10px solid #2e7d32;
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      line-height: 1.3;
+      word-wrap: break-word;
+    }
+
+    .description-list {
+      padding-left: 20px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .field-title {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .required-star {
+      color: #d93025;
+    }
+
+    .text-input, .date-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #dadce0;
+      padding: 8px 0;
+      font-size: 14px;
+      outline: none;
+      background: transparent;
+    }
+
+    .text-input:focus, .date-input:focus {
+      border-bottom: 2px solid #2e7d32;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .radio-option input {
+      accent-color: #2e7d32;
+      width: 18px;
+      height: 18px;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      margin-bottom: 24px;
+    }
+
+    .btn-submit {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      color: #2e7d32;
+      background: none;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Style teks bawah / footer */
+    .footer-text {
+      font-size: 12px;
+      color: #5f6368;
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+
+    .footer-text a {
+      color: #5f6368;
+      text-decoration: underline;
+    }
+
+    .brand-title {
+      text-align: center;
+      font-size: 22px;
+      color: #5f6368;
+      margin: 24px 0 12px 0;
+    }
+
+    /* Style Halaman Admin / Tabel Data */
+    #adminView {
+      display: none;
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 500px;
+    }
+
+    th, td {
+      border: 1px solid #dadce0;
+      padding: 10px;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      background-color: #2e7d32;
+      color: white;
+    }
+
+    .admin-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-back {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-clear {
+      background: #d93025;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HALAMAN FORMULIR -->
+  <form id="formView" onsubmit="handleFormSubmit(event)">
+    <div class="card card-header">
+      <h1 class="title">Formulir daftar masuk ke DINAS POM AUDIO</h1>
+      <ol class="description-list">
+        <li>Periode dari tanggal 25 Agustus -15 september</li>
+      </ol>
+      <p style="color: #d93025; font-size: 13px; border-top: 1px solid #dadce0; padding-top: 12px;"></p>
+    </div>
+
+    <div class="card">
+      <div class="field-title">Tanggal daftar <span class="required-star">*</span></div>
+      <input type="text" id="tanggal_daftar" class="text-input" placeholder="Isi angka/tanggal" required>
+    </div>
+
+    <div class="card">
+      <div class="field-title">nama <span class="required-star">*</span></div>
+      <input type="text" id="nama" class="text-input" placeholder="Jawaban Anda" required>
+    </div>
+
+    <div class="card">
+      <div class="field-title">pekerjaan <span class="required-star">*</span></div>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="pekerjaan" value="operator ligthing" required> operator ligthing</label>
+        <label class="radio-option"><input type="radio" name="pekerjaan" value="operator sound system"> operator sound system</label>
+        <label class="radio-option"><input type="radio" name="pekerjaan" value="kameramen"> kameramen</label>
+        <label class="radio-option"><input type="radio" name="pekerjaan" value="crew sound"> crew sound</label>
+        <label class="radio-option"><input type="radio" name="pekerjaan" value="pendamping sopir/kernet sopir"> pendamping sopir/kernet sopir</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="field-title">sekolah/sudah lulus <span class="required-star">*</span></div>
+      <input type="text" id="sekolah" class="text-input" placeholder="Jawaban Anda" required>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-submit">Kirim</button>
+      <button type="reset" class="btn-reset">Kosongkan formulir</button>
+    </div>
+
+    <!-- Teks Bawah ala Google Form -->
+    <div class="footer-text">
+      Jangan pernah mengirimkan sandi melalui Google Formulir.<br><br>
+      Konten ini tidak dibuat atau didukung oleh Google. - 
+      <a href="#">Hubungi pemilik formulir</a> - 
+      <a href="#">Persyaratan Layanan</a> - 
+      <a href="#">Kebijakan Privasi</a><br><br>
+      Apakah formulir ini tampak mencurigakan? <a href="#">Laporkan</a>
+    </div>
+
+    <div class="brand-title">Google Formulir</div>
+  </form>
+
+  <!-- HALAMAN TABEL ADMIN (RAHASIA) -->
+  <div id="adminView" class="card">
+    <h2 style="color: #2e7d32; margin-bottom: 12px; font-size: 20px;">🔐 Data Rahasia Pendaftar</h2>
+    <div class="admin-buttons">
+      <button class="btn-back" type="button" onclick="closeAdmin()">← Kembali ke Form</button>
+      <button class="btn-clear" type="button" onclick="clearData()">Hapus Semua</button>
+    </div>
+    
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Tanggal</th>
+            <th>Nama</th>
+            <th>Pekerjaan</th>
+            <th>Sekolah/Lulus</th>
+          </tr>
+        </thead>
+        <tbody id="pendaftarTable">
+          <!-- Data dimasukkan otomatis -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function handleFormSubmit(event) {
+    event.preventDefault();
+
+    const tanggal = document.getElementById('tanggal_daftar').value.trim();
+    const nama = document.getElementById('nama').value.trim();
+    const pekerjaan = document.querySelector('input[name="pekerjaan"]:checked')?.value || '';
+    const sekolah = document.getElementById('sekolah').value.trim();
+
+    // KODE RAHASIA MASUK KELUAR TABEL
+    if (nama.toLowerCase() === 'lihat daftar' && 
+        tanggal === '123123' && 
+        pekerjaan === 'kameramen' && 
+        sekolah.toLowerCase() === 'sekolah') {
+      
+      showAdminView();
+      document.getElementById('formView').reset();
+      return;
+    }
+
+    // SIMPAN DATA PENDAFTAR BIASA
+    const newEntry = { tanggal, nama, pekerjaan, sekolah };
+    let pendaftar = JSON.parse(localStorage.getItem('dataPendaftar')) || [];
+    pendaftar.push(newEntry);
+    localStorage.setItem('dataPendaftar', JSON.stringify(pendaftar));
+
+    alert('Pendaftaran Berhasil Dikirim!');
+    document.getElementById('formView').reset();
+  }
+
+  function showAdminView() {
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('adminView').style.display = 'block';
+
+    const tbody = document.getElementById('pendaftarTable');
+    tbody.innerHTML = '';
+
+    let pendaftar = JSON.parse(localStorage.getItem('dataPendaftar')) || [];
+
+    if (pendaftar.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Belum ada yang mendaftar.</td></tr>';
+      return;
+    }
+
+    pendaftar.forEach((data, index) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${index + 1}</td>
+        <td>${data.tanggal}</td>
+        <td><b>${data.nama}</b></td>
+        <td>${data.pekerjaan}</td>
+        <td>${data.sekolah}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function closeAdmin() {
+    document.getElementById('adminView').style.display = 'none';
+    document.getElementById('formView').style.display = 'block';
+  }
+
+  function clearData() {
+    if (confirm('Yakin ingin menghapus semua daftar pendaftar?')) {
+      localStorage.removeItem('dataPendaftar');
+      showAdminView();
+    }
+  }
+</script>
+
+</body>
+</html>
